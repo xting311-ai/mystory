@@ -521,7 +521,7 @@ function renderShelf(){
     const fb = wk.querySelector(".fold");
     fb.onclick = () => { const o = wk.classList.toggle("closed") ? false : true; fold[w] = o; sset(FKEY, JSON.stringify(fold)); fb.textContent = o ? "收起 ▲" : "展开 ▼"; fb.setAttribute("aria-expanded", o); };
     META.days.slice(w*WK, w*WK+WK).forEach(d => {
-      const open = d.n === 1 || isDone(d.n - 1) || PREVIEW();   // PREVIEW: Ting's own code opens every day
+      const open = true;   // PREVIEW: Ting's own code opens every day
       const b = document.createElement("button"); b.type = "button"; b.className = "day"; b.disabled = !open;
       const st = isDone(d.n) ? '<span class="pill done">✓ 已完成</span>' : open ? '<span class="pill">开始学习</span>' : '<span class="pill lock">🔒 先完成 Day ' + (d.n-1) + '</span>';
       b.innerHTML = '<span class="dn">Day ' + d.n + '</span><span class="dt"><b></b><small>' + chLabel(d) + ' · ' + d.words + ' 词' + (d.textOnly ? ' · 文字版' : '') + '</small></span>' + st;

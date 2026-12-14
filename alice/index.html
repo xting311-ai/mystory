@@ -593,7 +593,7 @@ function renderShelf(){
     const fb = wk.querySelector(".fold");
     fb.onclick = () => { const o = wk.classList.toggle("closed") ? false : true; fold[w] = o; sset(FKEY, JSON.stringify(fold)); fb.textContent = o ? "收起 ▲" : "展开 ▼"; fb.setAttribute("aria-expanded", o); };
     META.days.slice(w*WK, w*WK+WK).forEach(d => {
-      const open = d.n === 1 || isDone(d.n - 1) || PREVIEW();   // PREVIEW: Ting's own code opens every day
+      const open = true;   // PREVIEW: Ting's own code opens every day
       const b = document.createElement("button"); b.type = "button"; b.className = "day"; b.disabled = !open;
       const st = isDone(d.n) ? '<span class="pill done">✓ 已完成</span>' : open ? '<span class="pill">开始学习</span>' : '<span class="pill lock">🔒 先完成 Day ' + (d.n-1) + '</span>';
       b.innerHTML = '<span class="dn">Day ' + d.n + '</span><span class="dt"><b></b><small>' + chLabel(d) + ' · ' + d.words + ' 词' + (d.textOnly ? ' · 文字版' : '') + '</small></span>' + st;
@@ -622,7 +622,7 @@ function renderKidShelf(){
     if(k !== key){ key = k; const h = document.createElement("div"); h.className = "kgrp";
       h.textContent = byStory ? "📗 " + (d.zh || d.title) : "📗 第 " + (k + 1) + " 周 · Day " + d.n + "–" + Math.min(d.n + 6, META.total);
       grid = document.createElement("div"); grid.className = "kdays"; box.append(h, grid); }
-    const open = d.n === 1 || isDone(d.n - 1) || PREVIEW(), s = starsOf(d.n);
+    const open = true, s = starsOf(d.n);
     const b = document.createElement("button"); b.type = "button"; b.className = "kday" + (s ? " done" : d.n === nextDay && open ? " now" : ""); b.disabled = !open;
     b.innerHTML = '<span class="n">Day ' + d.n + '</span><span class="s">' + (s ? "⭐".repeat(s) : d.n === nextDay && open ? "👉" : open ? "📖" : "🔒") + '</span><small></small>';
     b.querySelector("small").textContent = d.n === nextDay && open && !s ? "今天读这个" : byStory ? ((d.parts || 1) > 1 ? d.part + "/" + d.parts : "") : (d.zh || d.title);
